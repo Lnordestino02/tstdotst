@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>GreenScan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Leaflet CSS para o mapa -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="unificado.css">
+    <style>
+        /* Adaptações mínimas para autocomplete */
+        #manual-fields { position: relative; }
+        #suggestionsBox {
+            position: absolute;
+            left: 0; right: 0;
+            background: #fff;
+            border: 1px solid #ccc;
+            max-width: 400px;
+            z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: none;
+        }
+        .suggestion-item { padding: 8px; cursor: pointer; border-bottom: 1px solid #eee; display: flex; align-items: center; }
+        .suggestion-item:last-child { border-bottom: none; }
+        .suggestion-item:hover { background: #f4f4f4; }
+        .suggestion-icon { margin-right: 8px; font-size: 18px; }
+        .suggestion-detail { font-size: 12px; color: #888; }
+        #loading { font-size: 12px; color: #888; margin-left: 8px; }
+        /* Garantir que o mapa seja visível */
+        #map { height: 450px; border-radius: 12px; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo">
+                <img src="./carca.png" alt="GreenScan" height="48">
+                <span>GreenScan</span>
+            </div>
+            <nav>
+                <a href="pgn1.html" class="nav-link-externo">Sobre nós</a>
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#enviar-foto">Enviar foto</a>
+                <a href="#mapa">Mapa</a>
+                <a href="#sobre">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+        <div class="container">
+            <h1>Ajude a mapear os resíduos da sua cidade com IA!</h1>
+            <p>Identifique e compartilhe pontos de descarte irregular de resíduos usando Inteligência Artificial e contribua para um mundo mais limpo.</p>
+            <a href="#enviar-foto" class="btn">Enviar foto do local</a>
+        </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="como-funciona" class="como-funciona">
+        <div class="container">
+            <h2>Como funciona?</h2>
+            <ol>
+                <li>Tire uma foto do local com resíduos usando a câmera do seu celular no botão abaixo.</li>
+                <li>Envie a foto e a localização pelo formulário.</li>
+                <li>Nosso sistema detecta o tipo de resíduo e exibe no mapa.</li>
+                <li>Ajude a conscientizar e combater o descarte irregular!</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Formulário de envio -->
+    <section id="enviar-foto" class="enviar-foto">
+        <div class="container">
+            <h2>Envie uma foto do local</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                                <label for="cameraInput" class="photo-btn camera-btn">
+                  📸 Tirar foto ou escolher imagem
+                </label>
+                <input type="file" id="cameraInput" name="image" accept="image/*" capture="environment" style="display:none" required>
+                <input type="text" name="device_id" placeholder="Seu celular ou nome" required>
+                <!-- Campos ocultos para coordenadas -->
+                <input type="hidden" name="latitude" id="latitude" required>
+                <input type="hidden" name="longitude" id="longitude" required>
+                <!-- Campo manual de endereço (inicialmente escondido) -->
+                <div id="manual-fields" style="display:none;">
+                    <input type="text" name="endereco" id="endereco" placeholder="Digite cidade, bairro e rua" autocomplete="off">
+                    <div id="suggestionsBox"></div>
+                    <span id="loading" style="display:none;">Buscando...</span>
+                </div>
+                <input type="submit" value="Enviar" class="btn">
+            </form>
+            <div id="upload-msg"></div>
+        </div>
+    </section>
+
+    <!-- Mapa -->
+    <section id="mapa" class="mapa">
+        <div class="container">
+            <h2>Lugares com resíduos detectados</h2>
+            <div id="map"></div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <h2>Sobre o Projeto</h2>
+            <p>GreenScan é um projeto acadêmico que utiliza IA para promover o descarte correto de resíduos e conscientizar sobre os resíduos nas cidades.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <span>© 2025 GreenScan.</span>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS e seu JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+    <script>
+    // Ação do label estilizado para input de câmera
+    document.querySelector('.camera-btn').addEventListener('click', function() {
+        document.getElementById('cameraInput').click();
+    });
+    </script>
+</body>
+</html>
